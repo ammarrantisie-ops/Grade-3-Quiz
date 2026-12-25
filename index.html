@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 3 English Games - مدرسة العماد</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Fredoka', 'Inter', 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #fef3c7 0%, #e0f2fe 50%, #f3e8ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .arabic-text {
+            font-family: 'Cairo', sans-serif;
+        }
+        .game-card {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .game-card:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+        .btn-bubble {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 rgba(0,0,0,0.18);
+        }
+        .btn-bubble:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.18);
+        }
+        /* Race Track Stripes */
+        .road-lane {
+            background: repeating-linear-gradient(
+                90deg,
+                #475569 0px,
+                #475569 40px,
+                #334155 40px,
+                #334155 80px
+            );
+            position: relative;
+        }
+        .car-transition {
+            transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        /* Archery Arrow Animation */
+        @keyframes shootArrow {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            85% { transform: translate(var(--tx), var(--ty)) scale(0.95); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0.9); opacity: 0; }
+        }
+        .flying-arrow {
+            position: absolute;
+            font-size: 2.2rem;
+            pointer-events: none;
+            z-index: 40;
+            animation: shootArrow 0.45s ease-in forwards;
+        }
+        .target-bull {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .target-bull:hover:not(:disabled) {
+            transform: scale(1.06);
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <div class="max-w-4xl mx-auto px-4 py-5 sm:py-8">
+
+        <!-- Header -->
+        <header class="bg-white/95 backdrop-blur-md rounded-3xl shadow-md border-2 border-white p-4 sm:p-5 mb-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-2xl sm:text-3xl shadow-md shrink-0">
+                    🎮
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Grade 3 English Games</h1>
+                    <p class="arabic-text text-xs sm:text-sm text-indigo-700 font-extrabold">مدرسة العماد • المدرس عمار الرنتيسي</p>
+                </div>
+            </div>
+            <button id="home-btn" onclick="goHome()" class="hidden btn-bubble px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-2xl text-sm border border-slate-300 cursor-pointer">
+                🏠 Main Menu
+            </button>
+        </header>
+
+        <!-- ==================== MAIN MENU ==================== -->
+        <main id="menu-screen" class="animate-pop">
+            <div class="text-center mb-8">
+                <span class="arabic-text inline-block bg-indigo-100 text-indigo-800 font-extrabold px-5 py-1.5 rounded-full text-sm mb-3 border border-indigo-200">
+                    أهلاً بكم أبطال الصف الثالث! اختر لعبتك المفضلة
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Choose Your Game!</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Car Race Card -->
+                <button onclick="startCarRace()" class="game-card text-left bg-gradient-to-br from-rose-500 to-orange-500 p-6 sm:p-8 rounded-3xl text-white shadow-xl border-4 border-white cursor-pointer">
+                    <div class="text-6xl mb-4">🏎️</div>
+                    <h3 class="text-2xl sm:text-3xl font-bold mb-2">Car Race!</h3>
+                    <p class="arabic-text text-white/95 font-bold text-sm sm:text-base mb-5">
+                        سباق السيارات: جاوب صح لتسرع سيارتك وتوصل لخط النهاية قبل الكل!
+                    </p>
+                    <span class="inline-block bg-white text-rose-600 font-extrabold px-5 py-2 rounded-2xl text-sm shadow">
+                        Play Race ▶
+                    </span>
+                </button>
+
+                <!-- Archery Card -->
+                <button onclick="startArchery()" class="game-card text-left bg-gradient-to-br from-emerald-500 to-teal-600 p-6 sm:p-8 rounded-3xl text-white shadow-xl border-4 border-white cursor-pointer">
+                    <div class="text-6xl mb-4">🏹</div>
+                    <h3 class="text-2xl sm:text-3xl font-bold mb-2">Archery Target!</h3>
+                    <p class="arabic-text text-white/95 font-bold text-sm sm:text-base mb-5">
+                        صيد بالسهم: صوّب سهمك على الهدف الذي يحمل الإجابة الصحيحة!
+                    </p>
+                    <span class="inline-block bg-white text-emerald-700 font-extrabold px-5 py-2 rounded-2xl text-sm shadow">
+                        Play Archery ▶
+                    </span>
+                </button>
+            </div>
+        </main>
+
+        <!-- ==================== CAR RACE GAME ==================== -->
+        <section id="race-screen" class="hidden animate-pop">
+            <div class="bg-white rounded-3xl shadow-xl border-2 border-slate-100 p-5 sm:p-6">
+                <!-- Race HUD -->
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+                    <span class="px-4 py-1.5 bg-rose-100 text-rose-700 font-bold rounded-full text-sm">
+                        🏎️ Car Race
+                    </span>
+                    <span id="race-status" class="font-bold text-slate-600 text-sm">
+                        Question 1 / 8
+                    </span>
+                    <span class="px-4 py-1.5 bg-amber-100 text-amber-800 font-bold rounded-full text-sm">
+                        ⭐ Score: <span id="race-score">0</span>
+                    </span>
+                </div>
+
+                <!-- Race Track -->
+                <div class="relative rounded-2xl overflow-hidden border-4 border-slate-700 bg-slate-800 p-3 mb-6">
+                    <!-- Finish Line -->
+                    <div class="absolute top-0 bottom-0 right-5 w-4 bg-white/90 z-10 flex flex-col justify-between py-1" style="background-image: repeating-linear-gradient(0deg, #000 0px, #000 10px, #fff 10px, #fff 20px);"></div>
+                    
+                    <!-- Player Lane -->
+                    <div class="road-lane h-16 rounded-xl mb-2 flex items-center px-2 border-b-2 border-dashed border-amber-300/60">
+                        <span class="text-xs font-bold text-white/70 absolute left-2 top-1">YOU</span>
+                        <div id="player-car" class="car-transition absolute text-4xl z-20" style="left: 2%;">🏎️</div>
+                    </div>
+
+                    <!-- Bot Lane -->
+                    <div class="road-lane h-16 rounded-xl flex items-center px-2">
+                        <span class="text-xs font-bold text-white/70 absolute left-2 top-1">BOT</span>
+                        <div id="bot-car" class="car-transition absolute text-4xl z-20" style="left: 2%;">🚙</div>
+                    </div>
+                </div>
+
+                <!-- Question Box -->
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-5 text-center mb-5">
+                    <h3 id="race-question" class="text-2xl sm:text-3xl font-bold text-slate-900"></h3>
+                </div>
+
+                <!-- Options -->
+                <div id="race-options" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+                <!-- Feedback -->
+                <div id="race-feedback" class="hidden mt-4 p-3 rounded-2xl text-center font-bold text-lg"></div>
+            </div>
+        </section>
+
+        <!-- ==================== ARCHERY GAME ==================== -->
+        <section id="archery-screen" class="hidden animate-pop">
+            <div id="archery-arena" class="relative bg-gradient-to-b from-sky-300 via-sky-100 to-emerald-200 rounded-3xl shadow-xl border-4 border-white p-5 sm:p-6 overflow-hidden">
+                <!-- Archery HUD -->
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-4 relative z-20">
+                    <span class="px-4 py-1.5 bg-white/90 text-emerald-700 font-bold rounded-full text-sm shadow">
+                        🏹 Archery Target
+                    </span>
+                    <span id="archery-status" class="px-4 py-1.5 bg-white/90 text-slate-700 font-bold rounded-full text-sm shadow">
+                        Question 1 / 8
+                    </span>
+                    <span class="px-4 py-1.5 bg-amber-400 text-slate-900 font-bold rounded-full text-sm shadow">
+                        🎯 Score: <span id="archery-score">0</span>
+                    </span>
+                </div>
+
+                <!-- Question Banner -->
+                <div class="bg-white/95 rounded-2xl p-4 sm:p-5 text-center shadow-md mb-6 relative z-20 border-2 border-emerald-200">
+                    <p class="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-1">Hit the right target!</p>
+                    <h3 id="archery-question" class="text-2xl sm:text-3xl font-bold text-slate-900"></h3>
+                </div>
+
+                <!-- Targets Row -->
+                <div id="archery-targets" class="grid grid-cols-2 gap-4 sm:gap-6 max-w-xl mx-auto mb-10 relative z-20"></div>
+
+                <!-- Bow at Bottom -->
+                <div class="flex justify-center relative z-20">
+                    <div id="bow-origin" class="text-6xl select-none transition-transform duration-200" style="transform: rotate(-45deg);">
+                        🏹
+                    </div>
+                </div>
+
+                <!-- Feedback -->
+                <div id="archery-feedback" class="hidden mt-4 p-3 bg-white/95 rounded-2xl text-center font-bold text-lg shadow relative z-20"></div>
+            </div>
+        </section>
+
+        <!-- ==================== RESULT SCREEN ==================== -->
+        <section id="result-screen" class="hidden bg-white rounded-3xl shadow-xl border-4 border-amber-300 p-8 text-center animate-pop">
+            <div id="result-emoji" class="text-7xl mb-4">🏆</div>
+            <h2 id="result-title" class="text-3xl font-bold text-slate-900 mb-2">Champion!</h2>
+            <p id="result-msg" class="arabic-text text-lg text-slate-600 font-bold mb-6"></p>
+            <div class="inline-block bg-amber-50 border-2 border-amber-200 px-8 py-4 rounded-3xl mb-8">
+                <span class="text-4xl font-extrabold text-amber-600" id="result-score">0 / 8</span>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <button id="replay-btn" class="btn-bubble px-8 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold rounded-2xl text-lg cursor-pointer">
+                    Play Again 🔄
+                </button>
+                <button onclick="goHome()" class="btn-bubble px-8 py-3.5 bg-slate-200 text-slate-800 font-bold rounded-2xl text-lg cursor-pointer">
+                    Choose Another Game 🎮
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="arabic-text text-center mt-6 text-xs sm:text-sm text-slate-600 font-bold">
+            مدرسة العماد • المدرس عمار الرنتيسي
+        </footer>
+    </div>
+
+    <script>
+        // ============================================================
+        // GRADE 3 QUESTIONS (From your uploaded worksheets!)
+        // ============================================================
+        const QUESTIONS = [
+            // Image 1: Fill in the spaces (starts / to / match / show)
+            { q: "What time does the quiz _____ start?", options: ["show", "match"], answer: "show" },
+            { q: "It _____ at quarter past seven.", options: ["starts", "to"], answer: "starts" },
+            { q: "The football _____ finishes at eight o'clock.", options: ["match", "show"], answer: "match" },
+            { q: "Cartoons start at quarter _____ four.", options: ["to", "starts"], answer: "to" },
+
+            // Image 2: Read and write (playing / listening / watching / collecting)
+            { q: "We like _____ to music.", options: ["listening", "watching"], answer: "listening" },
+            { q: "He likes _____ TV.", options: ["watching", "playing"], answer: "watching" },
+            { q: "They like _____ shells.", options: ["collecting", "listening"], answer: "collecting" },
+            { q: "Mike likes _____ the guitar.", options: ["playing", "collecting"], answer: "playing" },
+
+            // Image 3: Read and write (like / prefer / Where / or)
+            { q: "_____ would you like to go?", options: ["Where", "or"], answer: "Where" },
+            { q: "I'd _____ to go to the beach.", options: ["like", "prefer"], answer: "like" },
+            { q: "Do you prefer the museum _____ the park?", options: ["or", "Where"], answer: "or" },
+            { q: "I _____ the museum.", options: ["prefer", "like"], answer: "prefer" },
+
+            // Image 4: Choose
+            { q: "I like _____ TV.", options: ["watch", "watching"], answer: "watching" },
+            { q: "I don't like _____ to music.", options: ["listening", "listen"], answer: "listening" },
+            { q: "He always _____ his teeth.", options: ["brush", "brushes"], answer: "brushes" },
+            { q: "We watch cartoons _____ half past six.", options: ["at", "in"], answer: "at" },
+            { q: "Do you like _____ the guitar?", options: ["playing", "play"], answer: "playing" },
+
+            // Image 5: (am / is / are)
+            { q: "She _____ cleaning her house now.", options: ["is", "are", "am"], answer: "is" },
+            { q: "What _____ you doing?", options: ["are", "is", "am"], answer: "are" },
+            { q: "_____ he washing the car?", options: ["Is", "Are", "Am"], answer: "Is" },
+            { q: "I _____ playing the piano.", options: ["am", "is", "are"], answer: "am" },
+            { q: "The pupils _____ listening to the teacher.", options: ["are", "is", "am"], answer: "are" },
+
+            // Image 6: Choose (Present Continuous vs Present Simple)
+            { q: "I _____ tennis now.", options: ["am playing", "play"], answer: "am playing" },
+            { q: "He sometimes _____ shells.", options: ["is collecting", "collects"], answer: "collects" },
+            { q: "We usually _____ milk in the morning.", options: ["drink", "are drinking"], answer: "drink" },
+            { q: "Mary _____ the table now.", options: ["is setting", "sets"], answer: "is setting" },
+            { q: "Sally and Mike _____ a kite now.", options: ["fly", "are flying"], answer: "are flying" },
+            { q: "My sister always _____ my mother.", options: ["is helping", "helps"], answer: "helps" }
+        ];
+
+        let activeGame = '';
+        let currentIdx = 0;
+        let score = 0;
+        let botPos = 2;
+        let playerPos = 2;
+        let locked = false;
+
+        function shuffle(arr) {
+            return [...arr].sort(() => Math.random() - 0.5);
+        }
+
+        function goHome() {
+            document.getElementById('menu-screen').classList.remove('hidden');
+            document.getElementById('race-screen').classList.add('hidden');
+            document.getElementById('archery-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('home-btn').classList.add('hidden');
+        }
+
+        function showScreen(id) {
+            document.getElementById('menu-screen').classList.add('hidden');
+            document.getElementById('race-screen').classList.add('hidden');
+            document.getElementById('archery-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById(id).classList.remove('hidden');
+            document.getElementById('home-btn').classList.remove('hidden');
+        }
+
+        // ==================== CAR RACE LOGIC ====================
+        function startCarRace() {
+            activeGame = 'race';
+            currentIdx = 0;
+            score = 0;
+            playerPos = 2;
+            botPos = 2;
+            locked = false;
+
+            document.getElementById('player-car').style.left = playerPos + '%';
+            document.getElementById('bot-car').style.left = botPos + '%';
+            document.getElementById('race-score').textContent = score;
+
+            showScreen('race-screen');
+            renderRaceQuestion();
+        }
+
+        function renderRaceQuestion() {
+            locked = false;
+            const item = QUESTIONS[currentIdx];
+            document.getElementById('race-status').textContent = `Question ${currentIdx + 1} / ${QUESTIONS.length}`;
+            document.getElementById('race-question').textContent = item.q;
+            document.getElementById('race-feedback').classList.add('hidden');
+
+            const optsDiv = document.getElementById('race-options');
+            optsDiv.innerHTML = shuffle(item.options).map(opt => `
+                <button onclick="answerRace('${opt}', '${item.answer}', this)"
+                    class="btn-bubble py-4 px-6 bg-white hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-400 rounded-2xl text-2xl font-bold text-slate-800 cursor-pointer">
+                    ${opt}
+                </button>
+            `).join('');
+        }
+
+        function answerRace(selected, correct, btn) {
+            if (locked) return;
+            locked = true;
+            const fb = document.getElementById('race-feedback');
+            fb.classList.remove('hidden');
+
+            const step = 80 / QUESTIONS.length;
+
+            if (selected === correct) {
+                score++;
+                playerPos += step;
+                botPos += step * 0.6;
+                btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+                fb.className = 'mt-4 p-3 rounded-2xl text-center font-bold text-lg bg-emerald-100 text-emerald-800';
+                fb.textContent = '🚀 Turbo Boost! Great job!';
+            } else {
+                botPos += step * 1.05;
+                btn.classList.add('bg-rose-500', 'text-white', 'border-rose-600', 'animate-shake');
+                fb.className = 'mt-4 p-3 rounded-2xl text-center font-bold text-lg bg-rose-100 text-rose-800';
+                fb.textContent = `❌ Oops! Answer: ${correct}`;
+            }
+
+            document.getElementById('player-car').style.left = Math.min(playerPos, 85) + '%';
+            document.getElementById('bot-car').style.left = Math.min(botPos, 85) + '%';
+            document.getElementById('race-score').textContent = score;
+
+            setTimeout(() => {
+                currentIdx++;
+                if (currentIdx < QUESTIONS.length) renderRaceQuestion();
+                else showResults();
+            }, 1100);
+        }
+
+        // ==================== ARCHERY LOGIC ====================
+        function startArchery() {
+            activeGame = 'archery';
+            currentIdx = 0;
+            score = 0;
+            locked = false;
+            document.getElementById('archery-score').textContent = score;
+            showScreen('archery-screen');
+            renderArcheryQuestion();
+        }
+
+        function renderArcheryQuestion() {
+            locked = false;
+            const item = QUESTIONS[currentIdx];
+            document.getElementById('archery-status').textContent = `Question ${currentIdx + 1} / ${QUESTIONS.length}`;
+            document.getElementById('archery-question').textContent = item.q;
+            document.getElementById('archery-feedback').classList.add('hidden');
+
+            const targetsDiv = document.getElementById('archery-targets');
+            targetsDiv.innerHTML = shuffle(item.options).map(opt => `
+                <button onclick="shootTarget('${opt}', '${item.answer}', this)"
+                    class="target-bull bg-white border-8 border-rose-500 rounded-full aspect-square max-w-[160px] mx-auto w-full flex flex-col items-center justify-center shadow-lg cursor-pointer hover:shadow-xl">
+                    <div class="w-4/5 h-4/5 rounded-full border-4 border-rose-400 flex items-center justify-center bg-amber-50">
+                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-900">${opt}</span>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function shootTarget(selected, correct, btn) {
+            if (locked) return;
+            locked = true;
+
+            const arena = document.getElementById('archery-arena');
+            const bow = document.getElementById('bow-origin');
+            const arenaRect = arena.getBoundingClientRect();
+            const bowRect = bow.getBoundingClientRect();
+            const targetRect = btn.getBoundingClientRect();
+
+            // Create flying arrow
+            const arrow = document.createElement('div');
+            arrow.textContent = '➳';
+            arrow.className = 'flying-arrow';
+            const startX = bowRect.left - arenaRect.left + bowRect.width / 2 - 15;
+            const startY = bowRect.top - arenaRect.top;
+            const endX = targetRect.left - arenaRect.left + targetRect.width / 2 - 15;
+            const endY = targetRect.top - arenaRect.top + targetRect.height / 2 - 15;
+
+            arrow.style.left = startX + 'px';
+            arrow.style.top = startY + 'px';
+            arrow.style.setProperty('--tx', (endX - startX) + 'px');
+            arrow.style.setProperty('--ty', (endY - startY) + 'px');
+            arena.appendChild(arrow);
+
+            setTimeout(() => {
+                arrow.remove();
+                const fb = document.getElementById('archery-feedback');
+                fb.classList.remove('hidden');
+
+                if (selected === correct) {
+                    score++;
+                    btn.classList.remove('border-rose-500');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-100', 'scale-105');
+                    fb.className = 'mt-4 p-3 bg-emerald-100 text-emerald-800 rounded-2xl text-center font-bold text-lg shadow relative z-20';
+                    fb.textContent = '🎯 Bullseye! Perfect shot!';
+                } else {
+                    btn.classList.add('animate-shake', 'opacity-60');
+                    fb.className = 'mt-4 p-3 bg-rose-100 text-rose-800 rounded-2xl text-center font-bold text-lg shadow relative z-20';
+                    fb.textContent = `❌ Missed! Right answer: ${correct}`;
+                }
+
+                document.getElementById('archery-score').textContent = score;
+
+                setTimeout(() => {
+                    currentIdx++;
+                    if (currentIdx < QUESTIONS.length) renderArcheryQuestion();
+                    else showResults();
+                }, 1050);
+            }, 420);
+        }
+
+        // ==================== RESULTS ====================
+        function showResults() {
+            showScreen('result-screen');
+            document.getElementById('result-score').textContent = `${score} / ${QUESTIONS.length}`;
+
+            const replayBtn = document.getElementById('replay-btn');
+            replayBtn.onclick = activeGame === 'race' ? startCarRace : startArchery;
+
+            const emoji = document.getElementById('result-emoji');
+            const title = document.getElementById('result-title');
+            const msg = document.getElementById('result-msg');
+
+            if (activeGame === 'race' && playerPos >= botPos) {
+                emoji.textContent = '🏆';
+                title.textContent = 'You Won the Race!';
+                msg.textContent = 'ألف مبروك! أنت بطل السباق!';
+            } else if (score >= QUESTIONS.length - 1) {
+                emoji.textContent = '🎯';
+                title.textContent = 'Super Champion!';
+                msg.textContent = 'رائع جداً! علامة ممتازة يا بطل!';
+            } else {
+                emoji.textContent = '🌟';
+                title.textContent = 'Great Try!';
+                msg.textContent = 'أحسنت! العب مرة تانية لتحقق الفوز الكامل!';
+            }
+        }
+    </script>
+</body>
+</html>
